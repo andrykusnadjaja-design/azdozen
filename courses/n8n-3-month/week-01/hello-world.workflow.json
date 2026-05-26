@@ -1,0 +1,119 @@
+{
+  "name": "week-01-hello-world",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-name-001",
+              "name": "name",
+              "value": "Andry",
+              "type": "string"
+            },
+            {
+              "id": "field-message-001",
+              "name": "message",
+              "value": "=Halo {{ $json.name }}! \ud83d\udc4b\n\nIni pesan pertama dari workflow n8n saya.\n\nTanggal: {{ $now.format('dd MMMM yyyy HH:mm') }}\n\nSelamat belajar! \ud83d\ude80",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-fields-001",
+      "name": "Set Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_YOUR_CHAT_ID",
+        "text": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "id": "telegram-send-001",
+      "name": "Telegram - Send Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        680,
+        300
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Telegram (replace with your credential)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## \ud83d\udcdd Week 1 - Hello World Workflow\n\n**Tujuan:** Workflow pertama buat belajar n8n - kirim pesan ke Telegram.\n\n**Cara pakai:**\n1. Edit `Set Fields` node, ganti `name` dengan nama kamu\n2. Edit `Telegram - Send Message` node:\n   - Setup credential Telegram (bot token dari @BotFather)\n   - Ganti `chatId` dengan Chat ID kamu (dari @userinfobot)\n3. Klik **Test workflow** \u2014 cek Telegram kamu!\n\n**Penting:**\n- Bot harus dichat duluan sebelum bisa kirim pesan ke kamu\n- Chat ID = angka, dapet dari @userinfobot\n\n*Course: andrykusnadjaja-design/azdozen | Week 1*",
+        "height": 320,
+        "width": 480
+      },
+      "id": "sticky-note-001",
+      "name": "Sticky Note - Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -60
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Set Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Fields": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "week-01",
+      "id": "week-01-tag"
+    }
+  ]
+}
